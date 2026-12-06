@@ -18,6 +18,7 @@ fun cred(key: String, env: String): String? =
     keystoreProps.getProperty(key) ?: System.getenv(env)
 
 val hasReleaseSigning = cred("storeFile", "KEYSTORE_PATH") != null
+val signReleaseWithDebug = providers.gradleProperty("signReleaseWithDebug").orNull == "true"
 
 android {
     namespace = "org.hyperstarit.keepitapp"
@@ -30,7 +31,7 @@ android {
 
     defaultConfig {
         applicationId = "org.hyperstarit.keepitapp"
-        minSdk = 34
+        minSdk = 33
         targetSdk = 36
         // Static version is the source of truth — F-Droid reads these literals from the tagged
         // source (its checkupdates can't run Gradle or read env). Bump both when cutting a release
@@ -68,7 +69,11 @@ android {
         release {
             // Only sign when creds are available (CI or a local keystore.properties); otherwise the
             // release APK is left unsigned rather than failing the build.
-            if (hasReleaseSigning) signingConfig = signingConfigs.getByName("release")
+            if (signReleaseWithDebug) {
+                signingConfig = signingConfigs.getByName("debug")
+            } else if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             // R8: tree-shake + minify. Without it the release APK ships every Material icon
             // (~10k unused classes) and all of Compose/SignalR/Retrofit unshrunk — ~50 MB of dex.
             isMinifyEnabled = true

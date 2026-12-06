@@ -1,0 +1,39 @@
+name: Android debug-signed release APK
+
+# Builds the real release variant for manual testing. It is signed with the SDK's debug key,
+# so it is installable without release secrets but cannot update an APK signed for distribution.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build release APK
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Build debug-signed release
+        working-directory: app
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleRelease -PsignReleaseWithDebug=true --no-daemon
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: keepit-android-release-debug-signed
+          path: app/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+      - name: Build summary
+        run: |
+          {
+            echo '### Debug-signed release APK'
+            echo 'The APK uses the release variant and debug signing key for testing. It cannot update a production-signed install and is not suitable for distribution.'
+          } >> "$GITHUB_STEP_SUMMARY"
