@@ -289,10 +289,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Smoke tests on API 34
+      - name: Smoke tests on API 33
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34          # matches minSdk — the oldest device the app claims to support
+          api-level: 33          # matches minSdk — the oldest device the app claims to support
           target: google_apis
           arch: x86_64
           profile: pixel_6

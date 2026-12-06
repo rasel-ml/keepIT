@@ -22,7 +22,7 @@ enum class SaveImageResult {
  * other app can find them.
  *
  * Goes through MediaStore rather than a file path: since Android 10 an app may add to the shared
- * collections without any storage permission, and this app's minSdk is 34 — so saving never has to
+ * collections without any storage permission, and this app's minSdk is 33 — so saving never has to
  * ask for anything. Images land in Pictures/keepIT.
  */
 object GallerySaver {

@@ -10,7 +10,7 @@ import kotlinx.coroutines.withContext
 /**
  * Writes text files into the device's shared Documents folder, where a file manager (and every other
  * app) can find them — the text counterpart of [GallerySaver], and like it permission-free: through
- * MediaStore, an app may add files to the shared collections since Android 10, and minSdk is 34.
+ * MediaStore, an app may add files to the shared collections since Android 10, and minSdk is 33.
  * Files land in Documents/keepIT.
  */
 object DocumentSaver {
