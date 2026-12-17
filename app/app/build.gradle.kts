@@ -22,11 +22,14 @@ val signReleaseWithDebug = providers.gradleProperty("signReleaseWithDebug").orNu
 
 android {
     namespace = "org.hyperstarit.keepitapp"
-    // 37 because current AndroidX, Compose and Coil releases refuse to build against anything
-    // older (checkAarMetadata). compileSdk only decides which Android APIs the code can see: the
-    // devices it runs on are minSdk's business, and platform behaviour follows targetSdk.
+    // 37.2 because current AndroidX, Compose and Coil releases refuse to build against anything
+    // older (checkAarMetadata; Coil 3.7 asks for 37.1). compileSdk only decides which Android APIs
+    // the code can see: the devices it runs on are minSdk's business, and platform behaviour
+    // follows targetSdk.
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
@@ -39,8 +42,8 @@ android {
         // refuses a tag they disagree with. CI still overrides them from the tag via env for GitHub
         // builds, which is all a beta tag vX.Y.Z-beta.N is: it leaves these at the last release,
         // and CI builds it as X.Y.Z-beta.N with code X*1000000 + Y*10000 + Z*100 + N.
-        versionCode = 1080199
-        versionName = "1.8.1"
+        versionCode = 1110099
+        versionName = "1.11.0"
         System.getenv("VERSION_CODE")?.toIntOrNull()?.let { versionCode = it }
         System.getenv("VERSION_NAME")?.let { versionName = it }
 

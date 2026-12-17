@@ -3,6 +3,63 @@
 What changed in each keepIT release, for people running the server and for users of the Android
 app. Earlier versions are on the [releases page](https://github.com/Richy1989/keepIT/releases).
 
+## Unreleased
+
+### 📦 Deployment & Docs
+
+- Updated the Android and web screenshots for the Forest Counter icon and the current app.
+  The README cover now fits both screens on desktop and mobile.
+
+## 1.11.0
+
+### 🔧 Improvements
+
+- Every place in the side menu now has an icon, as on the web, and Settings moved to a gear beside
+  your account at the bottom of the menu, so it stays in reach however many lists you have.
+  Android.
+
+## 1.10.0
+
+### ✨ New Features
+
+- Text size — note text can be drawn larger or smaller, from Settings → Text size: one choice for
+  notes in the app, one for the home-screen widget, each set per phone. Only the notes' own words
+  change size. Android (#88).
+
+## 1.9.2
+
+### 🔒 Security
+
+- The server's sign-in tokens now run on Microsoft.Bcl.Cryptography 10.0.16, which fixes a
+  denial-of-service advisory rated high (GHSA-jhxf-6qff-p2jg).
+
+### 📦 Deployment & Docs
+
+- Library updates: ASP.NET Core and EF Core 10.0.16, Npgsql 10.0.4, ImageSharp 4.1.4, SQLite
+  3.55.0 and Scalar 3.5.0 on the server; TanStack Query and React Router on the web; Kotlin 2.5.0,
+  Compose 2026.12, Coil 3.7, commonmark-java 0.33 and the SignalR client 10.0.16 in the Android app.
+
+## 1.9.1
+
+### 🔧 Improvements
+
+- The Undo offer after trashing, archiving or restoring a note has a new look: a rounded card that
+  rises from the bottom, an Undo button with a U-turn arrow, and a line that counts down its five
+  seconds. On Android it can be swiped away, and undoing a multi-select now has the same five
+  seconds instead of ten. Web and Android.
+
+## 1.9.0
+
+### ✨ New Features
+
+- Trash from an open note — a trash button in the note itself moves it to the trash in one tap and
+  closes it, with an Undo for five seconds in case it was the wrong note. Web and Android.
+
+### 🔧 Improvements
+
+- Trashing, archiving or restoring a note from its card on the web now offers an Undo for five
+  seconds, as the Android app already did.
+
 ## 1.8.1
 
 ### 🐛 Fixes

@@ -9,8 +9,8 @@
 [Run the server](#quick-start) · [Get the Android app](#get-it) · [Use Android offline](#no-server-use-it-standalone)
 
 <picture>
-  <source media="(max-width: 600px)" srcset="images/readme/cover-compact.webp">
-  <img src="images/readme/light.webp" alt="The same pinned notes on two screens. The browser shows the light notes board, and the Android phone shows the board in dark mode." width="100%">
+  <source media="(max-width: 600px)" srcset="images/readme/cover-mobile.webp">
+  <img src="images/readme/cover-desktop.webp" alt="The same pinned notes on two screens. The browser shows the light notes board, and the Android phone shows the board in dark mode." width="100%">
 </picture>
 
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/richy1989/keepit)
@@ -34,14 +34,14 @@ at all.
 - 📱 **Offline Android app** with a home-screen widget, with or without a server.
 - 🔒 **Your data** stays on your server or phone. Export and restore it as a ZIP.
 
-https://github.com/user-attachments/assets/8c5d0574-b9ed-4ab7-aac6-e54ae903551c
+[Watch the keepIT demo](docs/video/keepit-promo-readme.mp4)
 
 <p align="center">
   <a href="images/web-editor-light.png"><img src="images/web-editor-light.png" alt="Garden visitors open in light mode, with a hummingbird photo and a voice recording" width="390"></a>
   <a href="images/web-editor-dark.png"><img src="images/web-editor-dark.png" alt="Weekend in Puglia open in dark mode, with photos from the trip" width="390"></a>
 </p>
 <p align="center">
-  <img src="images/readme/android-notes.webp" alt="Two Android screens showing pinned notes in light mode and three notes selected together in dark mode" width="390">
+  <img src="images/readme/android-notes.webp" alt="Pinned notes in dark mode on Android, and a light note with a hummingbird photo and a voice recording" width="390">
   <img src="images/readme/android-checklist-widget.webp" alt="Two Android screens showing the shared Lisbon trip checklist and the keepIT home-screen widget" width="390">
 </p>
 
@@ -150,17 +150,10 @@ without one.
 &nbsp;&nbsp;
 <a href="https://f-droid.org/packages/org.hyperstarit.keepitapp/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="60"></a>
 &nbsp;&nbsp;
-<a href="https://play.google.com/apps/testing/org.hyperstarit.keepitapp"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60"></a>
+<a href="https://play.google.com/store/apps/details?id=org.hyperstarit.keepitapp"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60"></a>
 
 Or download the APK from the [latest release](https://github.com/Richy1989/keepIT/releases/latest).
 Every source ships the same signed build, so you can switch between them without uninstalling.
-
-#### Google Play (open testing)
-
-Google Play is in open testing for now. With your phone's Google account, join the
-[testers group](https://groups.google.com/g/keepit-tester), tap **Become a tester** on the
-[testing page](https://play.google.com/apps/testing/org.hyperstarit.keepitapp), then
-[install keepIT](https://play.google.com/store/apps/details?id=org.hyperstarit.keepitapp).
 
 ### No server? Use it standalone
 
@@ -177,7 +170,8 @@ Betas (`vX.Y.Z-beta.N`) come only where you ask for them:
 
 - **Obtainium:** turn on **Include prereleases** for keepIT. Leave it on until the release after
   your beta is out, or Android won't install the older release over it.
-- **Google Play:** the open test gets every beta.
+- **Google Play:** join the [testers group](https://groups.google.com/g/keepit-tester), then tap
+  **Become a tester** on the [testing page](https://play.google.com/apps/testing/org.hyperstarit.keepitapp).
 - **Server:** `richy1989/keepit:beta`. Go back to `latest` once the release is out, never to an
   older version.
 
@@ -200,8 +194,14 @@ signed in as `test@test.com` / `Test1234#1234`. The Android app: open `app/` in 
 
 ## Support
 
-Check the **[FAQ](FAQ.md)** or [open an issue](https://github.com/Richy1989/keepIT/issues). If
-keepIT is useful to you, you can [buy me a coffee ☕](https://buymeacoffee.com/spaceelephant).
+Check the **[FAQ](FAQ.md)** or [open an issue](https://github.com/Richy1989/keepIT/issues).
+
+keepIT is free, with no accounts and no subscriptions. If it's useful to you and you'd like to say
+thanks, you can buy me a coffee. Much appreciated, never expected.
+
+<p align="center">
+  <a href="https://buymeacoffee.com/spaceelephant"><img src="docs/bymeacoffee.png" alt="Buy Me A Coffee" height="60"></a>
+</p>
 
 keepIT collects nothing: no ads, analytics or trackers ([Privacy Policy](PRIVACY.md),
 [Terms of Use](TERMS.md)). Released under the [MIT License](LICENSE). © 2026 Richard Leopold.

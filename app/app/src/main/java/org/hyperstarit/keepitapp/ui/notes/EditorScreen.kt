@@ -41,12 +41,14 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.RestoreFromTrash
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.AssistChip
@@ -163,6 +165,7 @@ import org.hyperstarit.keepitapp.data.withCheckedAt
 import org.hyperstarit.keepitapp.data.withIndentAt
 import org.hyperstarit.keepitapp.ui.theme.KeepItColors
 import org.hyperstarit.keepitapp.ui.theme.LocalKeepItPalette
+import org.hyperstarit.keepitapp.ui.theme.noteSp
 import org.hyperstarit.keepitapp.ui.theme.noteSwatch
 
 /**
@@ -207,7 +210,8 @@ private class EditableItem(
 /**
  * Full-note editor, the phone twin of the web NoteEditorModal: title, body or checklist. Tools that
  * add to the note float at the bottom ([EditorToolbar]); actions on the note — reminder, share, pin,
- * archive, trash — are in the top bar. Saves on leaving (back button or the top-left arrow) rather
+ * trash, archive — are in the top bar. Trash saves what was typed, closes the editor and hands the
+ * note to [onTrashed], for the notes list to offer an Undo. Saves on leaving (back button or the top-left arrow) rather
  * than with an explicit save; viewers see content read-only but may still file the note into their
  * own lists (list membership is per-user).
  *
@@ -220,6 +224,7 @@ fun EditorScreen(
     container: AppContainer,
     noteId: String?,
     onDone: () -> Unit,
+    onTrashed: (String) -> Unit = { onDone() },
     initialTitle: String? = null,
     initialBody: String? = null,
 ) {
@@ -638,6 +643,21 @@ fun EditorScreen(
     }
 
     /**
+     * Moves the note to the trash and closes, or takes it out and closes. What was typed since the
+     * last autosave goes first, so a restored note comes back as it was left. Trash is per-user
+     * state, so viewers may trash (and restore) too.
+     */
+    fun trashOrRestore(current: NoteDto) {
+        scope.launch {
+            persist()
+            val id = note?.id ?: current.id
+            val trash = !current.isTrashed
+            repo.setState(id, NoteStateDto(isTrashed = trash))
+            if (trash) onTrashed(id) else onDone()
+        }
+    }
+
+    /**
      * Brings into the open editor what a sync changed in this note's checklist — a collaborator's
      * tick, a row they added or deleted — instead of showing the list as it was when the note opened
      * until it is closed. Two people with the same list open in a shop see each other's ticks.
@@ -898,6 +918,14 @@ fun EditorScreen(
                                 tint = if (current.isPinned) KeepItColors.AccentInk else KeepItColors.TextMuted,
                             )
                         }
+                        // In the top bar, not among the tools: those sit a slip away from the camera.
+                        IconButton(onClick = { trashOrRestore(current) }) {
+                            Icon(
+                                imageVector = if (current.isTrashed) Icons.Filled.RestoreFromTrash else Icons.Filled.Delete,
+                                contentDescription = if (current.isTrashed) "Restore" else "Move to trash",
+                                tint = KeepItColors.TextMuted,
+                            )
+                        }
                         IconButton(onClick = { menuOpen = true }) {
                             Icon(Icons.Filled.MoreVert, contentDescription = "More", tint = KeepItColors.TextMuted)
                         }
@@ -908,18 +936,6 @@ fun EditorScreen(
                                     menuOpen = false
                                     scope.launch {
                                         repo.setState(current.id, NoteStateDto(isArchived = !current.isArchived))
-                                        onDone()
-                                    }
-                                },
-                            )
-                            // Trash is per-user state, so viewers may trash (and restore) too.
-                            // It lives here rather than among the tools, a slip away from the camera.
-                            DropdownMenuItem(
-                                text = { Text(if (current.isTrashed) "Restore" else "Move to trash") },
-                                onClick = {
-                                    menuOpen = false
-                                    scope.launch {
-                                        repo.setState(current.id, NoteStateDto(isTrashed = !current.isTrashed))
                                         onDone()
                                     }
                                 },
@@ -989,14 +1005,14 @@ fun EditorScreen(
                 value = title,
                 onValueChange = { title = NoteLimits.cut(it, NoteLimits.TITLE) },
                 placeholder = {
-                    Text("Title", color = KeepItColors.TextFaint, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Title", color = KeepItColors.TextFaint, fontSize = noteSp(26), fontWeight = FontWeight.SemiBold)
                 },
                 supportingText = limitNotice(title.length >= NoteLimits.TITLE, "A title holds up to 1,000 characters."),
                 readOnly = !canEdit,
                 colors = transparentFieldColors(),
                 textStyle = androidx.compose.ui.text.TextStyle(
-                    fontSize = 26.sp,
-                    lineHeight = 32.sp,
+                    fontSize = noteSp(26),
+                    lineHeight = noteSp(32),
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = (-0.3).sp,
                     color = KeepItColors.Text,
@@ -1283,7 +1299,7 @@ fun EditorScreen(
                                     singleLine = true,
                                     colors = transparentFieldColors(),
                                     textStyle = androidx.compose.ui.text.TextStyle(
-                                        fontSize = 14.sp,
+                                        fontSize = noteSp(14),
                                         color = if (item.isChecked) KeepItColors.TextFaint else KeepItColors.Text,
                                     ),
                                     // Enter adds a new item right below and moves the cursor there.
@@ -1367,6 +1383,8 @@ fun EditorScreen(
                 // Viewers get the rendered note, not raw Markdown in a disabled field.
                 MarkdownText(
                     source = body.text,
+                    fontSize = noteSp(14),
+                    lineHeight = noteSp(21),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -1382,8 +1400,8 @@ fun EditorScreen(
                     supportingText = limitNotice(body.text.length >= NoteLimits.BODY, "A note holds up to 100,000 characters."),
                     colors = transparentFieldColors(),
                     textStyle = androidx.compose.ui.text.TextStyle(
-                        fontSize = 14.sp,
-                        lineHeight = 21.sp,
+                        fontSize = noteSp(14),
+                        lineHeight = noteSp(21),
                         color = KeepItColors.Text,
                     ),
                     minLines = 6,
@@ -1542,7 +1560,7 @@ private fun ChecklistHeading(text: String, showHandle: Boolean) {
         Text(
             text = text,
             color = KeepItColors.TextFaint,
-            fontSize = 14.sp,
+            fontSize = noteSp(14),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(start = 16.dp),
